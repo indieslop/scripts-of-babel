@@ -7,6 +7,33 @@
 [node name="Node" type="Node" parent="." unique_id=1811284023]
 script = ExtResource("1_ig7tw")
 
-[node name="Label" type="Label" parent="." unique_id=259457693]
-offset_right = 1152.0
-offset_bottom = 648.0
+[node name="code" type="TextEdit" parent="." unique_id=909432428]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 1144.0
+offset_bottom = 44.0
+placeholder_text = "CODE GOES HERE"
+
+[node name="script" type="CodeEdit" parent="." unique_id=1856035302]
+offset_left = 8.0
+offset_top = 52.0
+offset_right = 1144.0
+offset_bottom = 589.0
+placeholder_text = "PYTHON GOES HERE"
+
+[node name="codeToPython" type="Button" parent="." unique_id=296272246]
+offset_left = 8.0
+offset_top = 597.0
+offset_right = 157.0
+offset_bottom = 633.0
+text = "CODE -> PYTHON"
+
+[node name="pythonToCode" type="Button" parent="." unique_id=1597569800]
+offset_left = 165.0
+offset_top = 597.0
+offset_right = 314.0
+offset_bottom = 633.0
+text = "PYTHON -> CODE"
+
+[connection signal="button_up" from="codeToPython" to="Node" method="_on_code_to_python_button_up"]
+[connection signal="button_up" from="pythonToCode" to="Node" method="_on_python_to_code_button_up"]
