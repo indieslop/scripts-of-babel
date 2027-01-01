@@ -12,12 +12,25 @@ var printableChars = [
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	DisplayServer.virtual_keyboard_show("")
-	$"../code".text = textToCode("keyboard test 1")
+	$"../code".text = generateCode(1000)
 	$"../script".text = interpretCode($"../code".text)
+	if OS.has_feature("web"):
+		$"../runPython".disabled = true
+		$"../fuckTheWeb".visible = true
+		$"../WebVersionNoRun".visible = true
+	
 
-func _process(delta: float) -> void:
-	pass
+func runScript(script):
+	var file = FileAccess.open("res://script.py", FileAccess.WRITE)
+	file.store_string(script)
+	file.close()
+	
+	var output = []
+	var globalPath = ProjectSettings.globalize_path("res://script.py")
+	OS.execute("python", [globalPath], output, true)
+	$"../output".text = ""
+	for i in output:
+		$"../output".text += i
 
 func generateCode(size):
 	var code = ""
@@ -62,3 +75,12 @@ func _on_code_to_python_button_up() -> void:
 
 func _on_python_to_code_button_up() -> void:
 	$"../code".text = textToCode($"../script".text)
+
+
+func _on_run_python_button_up() -> void:
+	runScript($"../script".text)
+
+
+func _on_new_code_button_up() -> void:
+	$"../code".text = generateCode(1000)
+	$"../script".text = interpretCode($"../code".text)

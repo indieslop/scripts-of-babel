@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bik0rv5arqvrm"]
 
 [ext_resource type="Script" uid="uid://blqkh04q2qshl" path="res://test.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://cwhlwxdlufm63" path="res://webVersionNoRun.png" id="2_0xm2m"]
 
 [node name="main" type="Node2D" unique_id=639874410]
 
@@ -16,10 +17,32 @@ placeholder_text = "CODE GOES HERE"
 
 [node name="script" type="CodeEdit" parent="." unique_id=1856035302]
 offset_left = 8.0
-offset_top = 107.0
-offset_right = 1144.0
+offset_top = 99.0
+offset_right = 822.0
 offset_bottom = 640.0
 placeholder_text = "PYTHON GOES HERE"
+
+[node name="output" type="TextEdit" parent="." unique_id=63233693]
+offset_left = 830.0
+offset_top = 138.0
+offset_right = 1144.0
+offset_bottom = 640.0
+placeholder_text = "OUTPUT"
+editable = false
+
+[node name="runPython" type="Button" parent="." unique_id=240030853]
+offset_left = 830.0
+offset_top = 99.0
+offset_right = 943.0
+offset_bottom = 130.0
+text = "RUN PYTHON"
+
+[node name="newCode" type="Button" parent="." unique_id=61132063]
+offset_left = 356.0
+offset_top = 60.0
+offset_right = 525.0
+offset_bottom = 91.0
+text = "NEW RANDOM CODE"
 
 [node name="codeToPython" type="Button" parent="." unique_id=296272246]
 offset_left = 24.0
@@ -29,20 +52,37 @@ offset_bottom = 91.0
 text = "CODE -> PYTHON"
 
 [node name="arrow" type="Polygon2D" parent="codeToPython" unique_id=315542661]
-position = Vector2(-7, 6)
+modulate = Color(0.18039216, 0.18039216, 0.18039216, 1)
+position = Vector2(-7, -2)
 rotation = 3.1415927
-polygon = PackedVector2Array(-1, 14, -1, -29, -6, -29, 1, -41, 8, -29, 3, -29, 3, 14)
+polygon = PackedVector2Array(-0.9999981, 5, -1, -29, -6, -29, 0.9999981, -39, 8, -29, 3, -29, 3.000001, 5)
 
 [node name="pythonToCode" type="Button" parent="." unique_id=1597569800]
-offset_left = 197.0
+offset_left = 181.0
 offset_top = 60.0
-offset_right = 346.0
+offset_right = 330.0
 offset_bottom = 91.0
 text = "PYTHON -> CODE"
 
 [node name="arrow" type="Polygon2D" parent="pythonToCode" unique_id=451493242]
+modulate = Color(0.18039216, 0.18039216, 0.18039216, 1)
 position = Vector2(157, 32)
-polygon = PackedVector2Array(-1, 14, -1, -29, -6, -29, 1, -41, 8, -29, 3, -29, 3, 14)
+polygon = PackedVector2Array(-1, 5, -1, -29, -6, -29, 1, -39, 8, -29, 3, -29, 3, 5)
 
+[node name="fuckTheWeb" type="ColorRect" parent="." unique_id=1872389531]
+visible = false
+offset_left = 830.0
+offset_top = 107.0
+offset_right = 1144.0
+offset_bottom = 640.0
+color = Color(0, 0, 0, 0.6039216)
+
+[node name="WebVersionNoRun" type="Sprite2D" parent="." unique_id=927751408]
+visible = false
+position = Vector2(987, 373)
+texture = ExtResource("2_0xm2m")
+
+[connection signal="button_up" from="runPython" to="Node" method="_on_run_python_button_up"]
+[connection signal="button_up" from="newCode" to="Node" method="_on_new_code_button_up"]
 [connection signal="button_up" from="codeToPython" to="Node" method="_on_code_to_python_button_up"]
 [connection signal="button_up" from="pythonToCode" to="Node" method="_on_python_to_code_button_up"]
