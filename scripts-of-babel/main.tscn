@@ -11,29 +11,38 @@ script = ExtResource("1_ig7tw")
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 1144.0
-offset_bottom = 44.0
+offset_bottom = 51.0
 placeholder_text = "CODE GOES HERE"
 
 [node name="script" type="CodeEdit" parent="." unique_id=1856035302]
 offset_left = 8.0
-offset_top = 52.0
+offset_top = 107.0
 offset_right = 1144.0
-offset_bottom = 589.0
+offset_bottom = 640.0
 placeholder_text = "PYTHON GOES HERE"
 
 [node name="codeToPython" type="Button" parent="." unique_id=296272246]
-offset_left = 8.0
-offset_top = 597.0
-offset_right = 157.0
-offset_bottom = 633.0
+offset_left = 24.0
+offset_top = 60.0
+offset_right = 173.0
+offset_bottom = 91.0
 text = "CODE -> PYTHON"
 
+[node name="arrow" type="Polygon2D" parent="codeToPython" unique_id=315542661]
+position = Vector2(-7, 6)
+rotation = 3.1415927
+polygon = PackedVector2Array(-1, 14, -1, -29, -6, -29, 1, -41, 8, -29, 3, -29, 3, 14)
+
 [node name="pythonToCode" type="Button" parent="." unique_id=1597569800]
-offset_left = 165.0
-offset_top = 597.0
-offset_right = 314.0
-offset_bottom = 633.0
+offset_left = 197.0
+offset_top = 60.0
+offset_right = 346.0
+offset_bottom = 91.0
 text = "PYTHON -> CODE"
+
+[node name="arrow" type="Polygon2D" parent="pythonToCode" unique_id=451493242]
+position = Vector2(157, 32)
+polygon = PackedVector2Array(-1, 14, -1, -29, -6, -29, 1, -41, 8, -29, 3, -29, 3, 14)
 
 [connection signal="button_up" from="codeToPython" to="Node" method="_on_code_to_python_button_up"]
 [connection signal="button_up" from="pythonToCode" to="Node" method="_on_python_to_code_button_up"]

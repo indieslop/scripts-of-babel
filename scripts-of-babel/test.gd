@@ -1,7 +1,7 @@
 extends Node
 
 var printableChars = [
-	"0A",
+	"0A", "09",
 	"20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "2A", "2B", "2C", "2D", "2E", "2F",
 	"30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "3A", "3B", "3C", "3D", "3E", "3F",
 	"40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "4A", "4B", "4C", "4D", "4E", "4F",
@@ -12,8 +12,8 @@ var printableChars = [
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$"../code".text = textToCode("Hello World!")
-	$"../script".text = "Hello World!"
+	$"../code".text = generateCode(1000)
+	$"../script".text = interpretCode($"../code".text)
 
 func _process(delta: float) -> void:
 	pass
@@ -28,15 +28,23 @@ func generateCode(size):
 func interpretCode(code):
 	var text = ""
 	var n = 0
-	while n < len(code): # UNDERSTAND THE CODE
+	while n + 1 < len(code): # UNDERSTAND THE CODE
 		if code[n] in ["A", "9"]: #if code[n] is either "A" or "0A" -- which is a new line
 			var hex = code[n]
 			text += char(hex.hex_to_int())
 			n += 1
 		else:
-			var hex = code[n] + code[n + 1]
-			text += char(hex.hex_to_int())
-			n += 2
+			if len(code) > 1:
+				var hex = code[n] + code[n + 1]
+				if hex in printableChars:
+					text += char(hex.hex_to_int())
+					n += 2
+				else:
+					text += "-ERROR"
+					break
+			else:
+				text += "-ERROR"
+				break
 	return text
 
 func textToCode(text):
