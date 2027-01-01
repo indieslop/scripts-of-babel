@@ -12,7 +12,8 @@ var printableChars = [
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$"../code".text = generateCode(1000)
+	DisplayServer.virtual_keyboard_show("")
+	$"../code".text = textToCode("keyboard test 1")
 	$"../script".text = interpretCode($"../code".text)
 
 func _process(delta: float) -> void:
