@@ -1,1 +1,2 @@
-import pygame
+while True:
+	print("1")

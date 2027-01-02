@@ -12,13 +12,15 @@ var printableChars = [
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$"../code".text = generateCode(1000)
+	$"../code".text = generateCode($"../charSlider".value)
 	$"../script".text = interpretCode($"../code".text)
 	if OS.has_feature("web"):
 		$"../runPython".disabled = true
 		$"../fuckTheWeb".visible = true
 		$"../WebVersionNoRun".visible = true
-	
+
+func _process(delta: float) -> void:
+	$"../charSlider/Label".text = "Amount of Characters: " + str(int($"../charSlider".value)) + "    Default = 1000"
 
 func runScript(script):
 	var file = FileAccess.open("res://script.py", FileAccess.WRITE)
@@ -68,19 +70,18 @@ func textToCode(text):
 		code += "%X" % ascii
 	return code
 
-
 func _on_code_to_python_button_up() -> void:
 	$"../script".text = interpretCode($"../code".text)
-
 
 func _on_python_to_code_button_up() -> void:
 	$"../code".text = textToCode($"../script".text)
 
-
 func _on_run_python_button_up() -> void:
 	runScript($"../script".text)
 
-
 func _on_new_code_button_up() -> void:
-	$"../code".text = generateCode(1000)
+	$"../code".text = generateCode($"../charSlider".value)
 	$"../script".text = interpretCode($"../code".text)
+
+func _on_reset_to_1000_button_up() -> void:
+	$"../charSlider".value = 1000
